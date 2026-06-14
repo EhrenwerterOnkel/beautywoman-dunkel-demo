@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nagelstudio Beauty Woman – Schwäbisch Gmünd</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:   oklch(8% 0.02 340);
+  --surf: oklch(11% 0.024 340);
+  --card: oklch(13% 0.026 340);
+  --brd:  oklch(20% 0.032 340);
+  --text: oklch(92% 0.006 340);
+  --mut:  oklch(56% 0.012 340);
+  --ros:  oklch(72% 0.2 358);
+  --ros2: oklch(62% 0.18 352);
+  --r:14px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+.demo-banner{background:var(--ros);color:oklch(14% 0.02 340);text-align:center;padding:10px 20px;font-size:14px;font-weight:700;letter-spacing:.3px}
+nav{position:sticky;top:0;z-index:90;background:oklch(9% 0.02 340 / .96);backdrop-filter:blur(12px);border-bottom:1px solid var(--brd);padding:0 5vw}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav-logo{font-size:17px;font-weight:700;color:var(--ros);text-decoration:none;letter-spacing:-.01em}
+.nav-logo span{color:var(--mut);font-weight:400;font-size:13px;margin-left:4px}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:var(--mut);text-decoration:none;font-size:14px;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{background:var(--ros);color:oklch(14% 0.02 340);padding:9px 22px;border-radius:100px;font-weight:700;font-size:14px;text-decoration:none;transition:opacity .2s}
+.nav-cta:hover{opacity:.88}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;border:none;background:none;padding:4px}
+.hamburger span{display:block;width:24px;height:2px;background:var(--text);border-radius:2px;transition:.3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;flex-direction:column;background:var(--surf);border-top:1px solid var(--brd)}
+.mobile-menu a{padding:16px 5vw;color:var(--text);text-decoration:none;font-size:16px;border-bottom:1px solid var(--brd)}
+.mobile-menu.open{display:flex}
+
+.hero{background:linear-gradient(155deg,oklch(10% 0.04 345),oklch(6% 0.015 335));padding:100px 5vw;min-height:540px;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero-glow{position:absolute;top:-120px;right:-80px;width:500px;height:500px;background:radial-gradient(oklch(72% 0.2 358 / .12),transparent 70%);pointer-events:none}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+.htag{display:inline-flex;align-items:center;gap:8px;background:oklch(72% 0.2 358 / .1);border:1px solid oklch(72% 0.2 358 / .3);border-radius:100px;padding:7px 16px;font-size:13px;color:var(--ros);margin-bottom:24px;font-weight:500}
+h1{font-size:clamp(2.2rem,4vw,3.4rem);font-weight:700;line-height:1.1;letter-spacing:-.04em;margin-bottom:20px}
+h1 em{font-style:normal;color:var(--ros)}
+.hsub{font-size:16px;color:var(--mut);max-width:460px;margin-bottom:32px;line-height:1.65}
+.badge{display:inline-flex;align-items:center;gap:6px;background:oklch(72% 0.2 358 / .15);border:1px solid oklch(72% 0.2 358 / .3);border-radius:100px;padding:6px 14px;font-size:13px;color:var(--ros);font-weight:600;margin-bottom:24px}
+.hbtns{display:flex;gap:14px;flex-wrap:wrap}
+.bp{background:var(--ros);color:oklch(14% 0.02 340);padding:13px 28px;border-radius:100px;font-weight:700;font-size:15px;text-decoration:none;transition:opacity .2s;display:inline-block}
+.bp:hover{opacity:.88}
+.bg{border:1px solid var(--brd);color:var(--text);padding:13px 28px;border-radius:100px;font-size:15px;text-decoration:none;transition:.2s;display:inline-block}
+.bg:hover{border-color:var(--ros);color:var(--ros)}
+.hcard{background:var(--surf);border:1px solid var(--brd);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:16px}
+.hci{display:flex;align-items:center;gap:12px}
+.hci-i{width:38px;height:38px;background:oklch(72% 0.2 358 / .1);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hci-i svg{width:16px;height:16px;stroke:var(--ros);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hci-l{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin-bottom:1px}
+.hci-v{font-size:14px;font-weight:500;color:var(--text)}
+.hci-v a{color:var(--text);text-decoration:none}
+
+section{padding:80px 5vw}
+.si{max-width:1100px;margin:0 auto}
+.tag{font-size:13px;font-weight:600;color:var(--ros);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.tc{text-align:center}
+.tc .sub{margin:0 auto}
+h2{font-size:clamp(1.8rem,3vw,2.4rem);font-weight:700;letter-spacing:-.03em;line-height:1.2;margin-bottom:16px}
+.sub{color:var(--mut);font-size:16px;max-width:520px;line-height:1.65}
+
+/* LEISTUNGEN */
+.ls{background:var(--surf)}
+.lg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.lc{background:var(--card);border:1px solid var(--brd);border-radius:var(--r);padding:28px;text-align:center;transition:.25s}
+.lc:hover{border-color:var(--ros);transform:translateY(-3px)}
+.li{width:52px;height:52px;background:oklch(72% 0.2 358 / .1);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.li svg{width:24px;height:24px;stroke:var(--ros);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lc h3{font-size:16px;font-weight:600;margin-bottom:8px}
+.lc p{font-size:13px;color:var(--mut);line-height:1.6}
+
+/* USP STREIFEN */
+.usp{background:var(--bg)}
+.usp-g{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--brd);border:1px solid var(--brd);border-radius:var(--r);overflow:hidden;margin-top:44px}
+.usp-i{background:var(--surf);padding:24px;text-align:center}
+.usp-i .num{font-size:28px;font-weight:700;color:var(--ros);letter-spacing:-.03em}
+.usp-i .lbl{font-size:13px;color:var(--mut);margin-top:4px}
+
+/* ÜBER */
+.us{background:var(--surf)}
+.ug{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.uv{background:var(--card);border:1px solid var(--brd);border-radius:var(--r);aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.uv::before{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(oklch(72% 0.2 358 / .15),transparent 70%)}
+.uv::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--ros),var(--ros2))}
+.uv svg{width:50%;height:50%;opacity:.18}
+.ut p{color:var(--mut);font-size:15px;line-height:1.75;margin-bottom:14px}
+.fl{list-style:none;margin-top:20px;display:flex;flex-direction:column;gap:9px}
+.fl li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut)}
+.fl li::before{content:'✦';color:var(--ros);font-size:10px;flex-shrink:0}
+
+/* KONTAKT */
+.ks{background:var(--bg)}
+.kg{display:grid;grid-template-columns:1fr 1.3fr;gap:56px;margin-top:44px;align-items:start}
+.ii{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.ii-i{width:36px;height:36px;background:oklch(72% 0.2 358 / .1);border:1px solid oklch(72% 0.2 358 / .25);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ii-i svg{width:15px;height:15px;stroke:var(--ros);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.il{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin-bottom:1px}
+.iv{font-size:14px;font-weight:500}
+.iv a{color:var(--text);text-decoration:none}
+.iv a:hover{color:var(--ros)}
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:13px;color:var(--mut);margin-bottom:5px;font-weight:500}
+.fg input,.fg textarea,.fg select{width:100%;background:var(--surf);border:1px solid var(--brd);border-radius:10px;padding:10px 13px;color:var(--text);font-family:inherit;font-size:14px;transition:.2s;outline:none}
+.fg input:focus,.fg textarea:focus{border-color:var(--ros)}
+.fg textarea{min-height:90px;resize:vertical}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bs{width:100%;background:var(--ros);color:oklch(14% 0.02 340);border:none;padding:13px;border-radius:100px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;transition:opacity .2s}
+.bs:hover{opacity:.88}
+.fn{font-size:12px;color:var(--mut);margin-top:8px;text-align:center}
+footer{background:var(--card);border-top:1px solid var(--brd);padding:28px 5vw}
+.fi{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.fc{color:var(--mut);font-size:13px}
+.fll{display:flex;gap:18px}
+.fll button{background:none;border:none;color:var(--mut);font-size:13px;cursor:pointer;font-family:inherit;transition:color .2s}
+.fll button:hover{color:var(--text)}
+.modal{display:none;position:fixed;inset:0;background:oklch(5% 0.01 340 / .8);backdrop-filter:blur(6px);z-index:300;padding:24px;overflow-y:auto}
+.modal.open{display:flex;align-items:flex-start;justify-content:center}
+.modal-box{background:var(--card);border:1px solid var(--brd);border-radius:18px;max-width:680px;width:100%;padding:44px;margin:auto;position:relative}
+.modal-box h3{font-size:20px;font-weight:700;margin-bottom:22px;padding-right:36px}
+.modal-box h4{font-size:14px;font-weight:600;margin:18px 0 7px;color:var(--ros)}
+.modal-box p{font-size:14px;color:var(--mut);line-height:1.7;margin-bottom:5px}
+.mc{position:absolute;top:18px;right:18px;background:var(--surf);border:1px solid var(--brd);border-radius:7px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:17px;color:var(--mut)}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:900px){.hero-inner,.ug,.kg{grid-template-columns:1fr}.hcard{display:none}.usp-g{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.lg{grid-template-columns:1fr}}
+@media(max-width:480px){.nav-links,.nav-cta{display:none}.hamburger{display:flex}.fr{grid-template-columns:1fr}.usp-g{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<div class="demo-banner">⚡ DEMO-WEBSITE — Noch nicht live · Nur zur Ansicht</div>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">Beauty Woman<span>Nagelstudio Gmünd</span></a>
+    <ul class="nav-links">
+      <li><a href="#leistungen">Leistungen</a></li>
+      <li><a href="#ueber">Über uns</a></li>
+      <li><a href="#kontakt">Termin</a></li>
+    </ul>
+    <a class="nav-cta" href="#kontakt">Termin buchen</a>
+    <button class="hamburger" id="burger"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#leistungen">Leistungen</a>
+    <a href="#ueber">Über uns</a>
+    <a href="#kontakt">Termin</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="reveal">
+      <div class="htag">Nagelstudio · Schwäbisch Gmünd</div>
+      <div class="badge">✦ 21 Jahre Berufserfahrung</div>
+      <h1>Schöne Nägel.<br><em>Echte Pflege.</em><br>Bettina Posselt.</h1>
+      <p class="hsub">Nagelmodellage, Nail Art und Fußpflege in Schwäbisch Gmünd — mit über zwei Jahrzehnten Leidenschaft für das Handwerk.</p>
+      <div class="hbtns">
+        <a class="bp" href="#kontakt">Termin anfragen</a>
+        <a class="bg" href="#leistungen">Leistungen ansehen</a>
+      </div>
+    </div>
+    <div class="hcard reveal">
+      <div class="hci"><div class="hci-i"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div><div class="hci-l">Telefon / WhatsApp</div><div class="hci-v"><a href="tel:017624050850">0176 24050850</a></div></div></div>
+      <div class="hci"><div class="hci-i"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div><div><div class="hci-l">E-Mail</div><div class="hci-v"><a href="mailto:nagelstudio.beautywoman@gmail.com">nagelstudio.beautywoman<br>@gmail.com</a></div></div></div>
+      <div class="hci"><div class="hci-i"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="hci-l">Adresse</div><div class="hci-v">Rinderbachergasse 37<br>73525 Schwäbisch Gmünd</div></div></div>
+    </div>
+  </div>
+</div>
+
+<section class="ls" id="leistungen">
+  <div class="si">
+    <div class="tc">
+      <p class="tag reveal">Leistungen</p>
+      <h2 class="reveal">Was ich für Sie tue</h2>
+      <p class="sub reveal">Professionelle Nagelpflege und mehr — alles mit dem nötigen Fingerspitzengefühl.</p>
+    </div>
+    <div class="lg">
+      <div class="lc reveal">
+        <div class="li"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 4.5-4 8-7 11C9 17 5 13.5 5 9a7 7 0 0 1 7-7z"/></svg></div>
+        <h3>Nagelmodellage</h3>
+        <p>Gel, Acryl oder Shellac — langanhaltend, natürlich wirkend und nach Ihren Wünschen geformt.</p>
+      </div>
+      <div class="lc reveal">
+        <div class="li"><svg viewBox="0 0 24 24"><path d="M2 12C2 6.48 6.48 2 12 2s10 4.48 10 10-4.48 10-10 10S2 17.52 2 12z"/><path d="M8 12h8M12 8v8"/></svg></div>
+        <h3>Nail Art &amp; Design</h3>
+        <p>Von schlicht und elegant bis kreativ und bunt — individuelle Designs für jeden Anlass.</p>
+      </div>
+      <div class="lc reveal">
+        <div class="li"><svg viewBox="0 0 24 24"><path d="M12 22c-4.97 0-9-2.24-9-5v-3M12 22c4.97 0 9-2.24 9-5v-3"/><ellipse cx="12" cy="14" rx="9" ry="5"/><path d="M12 9V3M9 6h6"/></svg></div>
+        <h3>Fußpflege</h3>
+        <p>Pflegende Fußbehandlung für wohlgepflegte Füße — medizinisch fundiert und entspannend.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="usp">
+  <div class="si">
+    <div class="usp-g reveal">
+      <div class="usp-i"><div class="num">21+</div><div class="lbl">Jahre Erfahrung</div></div>
+      <div class="usp-i"><div class="num">♥</div><div class="lbl">Mit Leidenschaft</div></div>
+      <div class="usp-i"><div class="num">100%</div><div class="lbl">Qualitätsmaterial</div></div>
+      <div class="usp-i"><div class="num">SG</div><div class="lbl">Mitten in Gmünd</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="us" id="ueber">
+  <div class="si">
+    <div class="ug">
+      <div class="uv reveal">
+        <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="var(--ros)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="60" cy="38" r="22"/>
+          <path d="M20 130 C20 105 35 95 60 95 C85 95 100 105 100 130"/>
+          <path d="M48 38 C48 30 54 25 60 25 C66 25 72 30 72 38"/>
+          <path d="M55 140 L60 148 L65 140"/>
+          <path d="M45 120 C45 112 52 107 60 107 C68 107 75 112 75 120"/>
+        </svg>
+      </div>
+      <div class="ut reveal">
+        <p class="tag">Über mich</p>
+        <h2>Bettina Posselt —<br>Nageldesignerin<br>mit Leidenschaft.</h2>
+        <p>Seit über 21 Jahren lebe ich meinen Beruf. Schöne, gepflegte Nägel sind für mich mehr als Ästhetik — sie sind ein Ausdruck von Selbstbewusstsein und Wohlbefinden.</p>
+        <p>In meinem Studio in der Rinderbachergasse in Schwäbisch Gmünd berate ich Sie persönlich und arbeite ausschließlich mit hochwertigen Materialien.</p>
+        <ul class="fl">
+          <li>Über 21 Jahre Berufserfahrung</li>
+          <li>Individuelle Beratung für jeden Typ</li>
+          <li>Hochwertige Gel- und Acrylprodukte</li>
+          <li>Entspannte Atmosphäre im Herzen Gmünds</li>
+          <li>Terminvereinbarung auch per WhatsApp</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ks" id="kontakt">
+  <div class="si">
+    <p class="tag reveal">Termin</p>
+    <h2 class="reveal">Jetzt Termin anfragen</h2>
+    <p class="sub reveal">Einfach Wunschtermin angeben — ich melde mich schnell zurück.</p>
+    <div class="kg">
+      <div class="reveal">
+        <div class="ii"><div class="ii-i"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div><div class="il">Telefon / WhatsApp</div><div class="iv"><a href="tel:017624050850">0176 24050850</a></div></div></div>
+        <div class="ii"><div class="ii-i"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div><div><div class="il">E-Mail</div><div class="iv"><a href="mailto:nagelstudio.beautywoman@gmail.com">nagelstudio.beautywoman@gmail.com</a></div></div></div>
+        <div class="ii"><div class="ii-i"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="il">Adresse</div><div class="iv">Rinderbachergasse 37<br>73525 Schwäbisch Gmünd</div></div></div>
+      </div>
+      <div class="reveal">
+        <form action="https://formsubmit.co/ajax/benediktkinkel.web@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="Terminanfrage – Nagelstudio Beauty Woman">
+          <input type="hidden" name="_captcha" value="false">
+          <div class="fr">
+            <div class="fg"><label>Vorname</label><input type="text" name="vorname" placeholder="Marie" required></div>
+            <div class="fg"><label>Nachname</label><input type="text" name="nachname" placeholder="Muster" required></div>
+          </div>
+          <div class="fr">
+            <div class="fg"><label>Telefon / WhatsApp</label><input type="tel" name="telefon" placeholder="0176 ..." required></div>
+            <div class="fg"><label>E-Mail</label><input type="email" name="email" placeholder="marie@beispiel.de"></div>
+          </div>
+          <div class="fg"><label>Gewünschte Leistung</label><input type="text" name="leistung" placeholder="z. B. Gel-Nägel, Nail Art, Fußpflege ..."></div>
+          <div class="fg"><label>Wunschtermin &amp; Nachricht</label><textarea name="nachricht" placeholder="Wann passt es Ihnen? Haben Sie besondere Wünsche?" required></textarea></div>
+          <button type="submit" class="bs">Termin anfragen</button>
+          <p class="fn">Ich melde mich so schnell wie möglich zurück.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fi">
+    <p class="fc">© 2024 Nagelstudio Beauty Woman · Bettina Posselt · Schwäbisch Gmünd</p>
+    <div class="fll">
+      <button onclick="openModal('impressum')">Impressum</button>
+      <button onclick="openModal('datenschutz')">Datenschutz</button>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="modal-impressum" onclick="if(event.target===this)closeModal('impressum')">
+  <div class="modal-box">
+    <button class="mc" onclick="closeModal('impressum')">×</button>
+    <h3>Impressum</h3>
+    <h4>Angaben gemäß § 5 TMG</h4>
+    <p>Bettina Posselt<br>Nagelstudio Beauty Woman<br>Rinderbachergasse 37<br>73525 Schwäbisch Gmünd</p>
+    <h4>Kontakt</h4>
+    <p>Telefon: 0176 24050850<br>E-Mail: nagelstudio.beautywoman@gmail.com</p>
+    <h4>Streitschlichtung</h4>
+    <p>Die EU-Kommission stellt eine Plattform bereit: <a href="https://ec.europa.eu/consumers/odr" style="color:var(--ros)">https://ec.europa.eu/consumers/odr</a></p>
+    <p>Wir nehmen nicht an Streitbeilegungsverfahren vor Verbraucherschlichtungsstellen teil (§ 36 VSBG).</p>
+  </div>
+</div>
+<div class="modal" id="modal-datenschutz" onclick="if(event.target===this)closeModal('datenschutz')">
+  <div class="modal-box">
+    <button class="mc" onclick="closeModal('datenschutz')">×</button>
+    <h3>Datenschutzerklärung</h3>
+    <h4>1. Verantwortliche Stelle</h4>
+    <p>Bettina Posselt, Rinderbachergasse 37, 73525 Schwäbisch Gmünd, Tel. 0176 24050850, nagelstudio.beautywoman@gmail.com</p>
+    <h4>2. Allgemeines</h4>
+    <p>Diese Website setzt keine Cookies und nutzt kein Tracking.</p>
+    <h4>3. Hosting</h4>
+    <p>Diese Website wird gehostet von Netlify, Inc., San Francisco, USA. Netlify ist dem EU-US Data Privacy Framework beigetreten. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.</p>
+    <h4>4. Kontaktformular</h4>
+    <p>Rechtsgrundlage: Art. 6 Abs. 1 lit. b und f DSGVO. Dienstleister: FormSubmit.co als Auftragsverarbeiter gem. Art. 28 DSGVO.</p>
+    <h4>5. Ihre Rechte</h4>
+    <p>Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung (Art. 18), Datenübertragbarkeit (Art. 20), Widerspruch (Art. 21 DSGVO).</p>
+    <h4>6. Beschwerderecht</h4>
+    <p>Landesbeauftragter für den Datenschutz und die Informationsfreiheit Baden-Württemberg, 70025 Stuttgart.</p>
+  </div>
+</div>
+
+<script>
+const burger=document.getElementById('burger'),menu=document.getElementById('mobileMenu');
+burger.addEventListener('click',()=>{burger.classList.toggle('open');menu.classList.toggle('open')});
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{burger.classList.remove('open');menu.classList.remove('open')}));
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+function openModal(id){document.getElementById('modal-'+id).classList.add('open')}
+function closeModal(id){document.getElementById('modal-'+id).classList.remove('open')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'))});
+document.querySelector('form').addEventListener('submit',async function(e){
+  e.preventDefault();const btn=this.querySelector('button[type=submit]');
+  btn.textContent='Wird gesendet...';btn.disabled=true;
+  try{await fetch(this.action,{method:'POST',body:new FormData(this),headers:{'Accept':'application/json'}});btn.textContent='Gesendet! ✓';this.reset();}
+  catch{btn.textContent='Fehler – bitte anrufen';btn.disabled=false}
+});
+</script>
+</body>
+</html>
